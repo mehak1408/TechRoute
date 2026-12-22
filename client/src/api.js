@@ -1,12 +1,15 @@
+
 import { useEffect, useState } from 'react';
 
 export const session = () => {
   try { return JSON.parse(localStorage.getItem('session')); } catch { return null; }
 };
 
+const API_URL = import.meta.env.VITE_API_URL || '';
+
 export async function api(path, body, method = body ? 'POST' : 'GET') {
   const token = session()?.token;
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_URL}/api${path}`, {
     method, body: body && JSON.stringify(body),
     headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) },
   });
