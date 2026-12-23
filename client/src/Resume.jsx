@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import AIReview from './AIReview.jsx';
 import worker from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 
 async function readFile(file) {
@@ -87,7 +88,7 @@ export default function Resume() {
     <div className="space-y-6">
       <section className="rounded-3xl bg-[#172033] px-6 py-10 text-white sm:px-10">
         <h1 className="text-3xl font-bold">Resume Analyzer</h1>
-        <p className="mt-2 text-slate-300">Get an estimated ATS score and a list of what to fix first. Your file stays in your browser.</p>
+        <p className="mt-2 text-slate-300">Get an estimated ATS score and a list of what to fix first. The quick check runs in your browser; the AI review is optional.</p>
       </section>
       <div className="grid gap-4 md:grid-cols-2">
         <div className={box}>
@@ -105,7 +106,9 @@ export default function Resume() {
         </div>
       </div>
       <button onClick={() => setResult(analyze(text, job))} disabled={text.trim().length < 100}
-        className="w-full rounded-xl bg-blue-700 py-3 font-bold text-white disabled:opacity-40">Analyze resume</button>
+        className="w-full rounded-xl bg-blue-700 py-3 font-bold text-white disabled:opacity-40">Quick check</button>
+
+      <AIReview text={text} job={job} />
 
       {result && <>
         <div className="grid gap-4 md:grid-cols-[18rem_1fr]">

@@ -7,6 +7,7 @@ import mongoose from 'mongoose';
 import rateLimit from 'express-rate-limit';
 import * as M from './models.js';
 import { buildTest, saveTest, listTests } from './test.js';
+import aiResume from './ai-resume.js';
 
 const { MONGO_URI, JWT_SECRET, CLIENT_URL, PORT = 5000 } = process.env;
 if (!MONGO_URI || !JWT_SECRET) throw new Error('Set MONGO_URI and JWT_SECRET in .env');
@@ -42,6 +43,8 @@ app.post('/api/auth/login', async (req, res) => {
   if (!user || !(await bcrypt.compare(String(password), user.passwordHash))) fail(401, 'Wrong email or password');
   res.json(session(user));
 });
+
+app.use('/api/resume-review', aiResume);
 
 app.get('/api/companies', async (req, res) => {
   const q = String(req.query.q ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
