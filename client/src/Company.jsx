@@ -53,7 +53,14 @@ export default function Company() {
         <select className="field" aria-label="Difficulty" value={f.difficulty} onChange={set('difficulty')}>
           <option value="">All difficulties</option><option>Easy</option><option>Medium</option><option>Hard</option>
         </select>
-        <input className="field" aria-label="Topic" placeholder="Topic, e.g. Arrays" value={f.topic} onChange={set('topic')} />
+        <select className="field" aria-label="Topic" value={f.topic} onChange={set('topic')}>
+  <option value="">All topics</option>
+  {['Array', 'String', 'Hash Table', 'Dynamic Programming', 'Math', 'Sorting', 'Greedy',
+    'Depth-First Search', 'Breadth-First Search', 'Binary Search', 'Tree', 'Binary Tree',
+    'Graph', 'Matrix', 'Two Pointers', 'Sliding Window', 'Stack', 'Queue',
+    'Heap (Priority Queue)', 'Linked List', 'Backtracking', 'Recursion', 'Trie',
+    'Union Find', 'Bit Manipulation', 'Prefix Sum', 'Design'].map((t) => <option key={t}>{t}</option>)}
+</select>
         <input className="field" aria-label="Question title" placeholder="Search titles" value={text} onChange={set('text')} />
       </div>
 
