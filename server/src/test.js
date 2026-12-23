@@ -37,3 +37,24 @@ export async function buildTest(req, res) {
     .select('title subject answer').lean();
   res.json({ dsa, cs: toChoices(cs, 5) });
 }
+
+// Saves one finished test. CS answers are marked here, against the stored answers.
+export async function saveTest(req, res) {
+  const { cs = [], dsa = [], seconds } = req.body ?? {};
+  if (!Array.isArray(cs) || !Array.isArray(dsa) || cs.length > 5 || dsa.length > 2 || cs.length + dsa.length === 0) {
+    return res.status(400).json({ error: 'Invalid test' });
+  }
+  const questions = await M.Question.find({ _id: { $in: cs.map((x) => String(x.id)) }, kind: 'cs' });
+  const csScore = questions.filter((q) =>
+    cs.find((x) => String(x.id) === String(q._id))?.answer === short(q)).length;
+  res.status(201).json(await M.TestAttempt.create({
+    user: req.user.id,
+    csScore, csTotal: cs.length,
+    dsaSolved: dsa.filter((x) => x.solved === true).length, dsaTotal: dsa.length,
+    seconds: Math.max(0, Math.round(Number(seconds) || 0)),
+  }));
+}
+
+export async function listTests(req, res) {
+  res.json(await M.TestAttempt.find({ user: req.user.id }).sort('-createdAt'));
+}

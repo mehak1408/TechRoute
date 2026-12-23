@@ -8,6 +8,8 @@ import { Dashboard } from './Study.jsx';
 import Fundamentals from './Notes.jsx';
 import Admin from './Admin.jsx';
 import TestYourself from './TestYourself.jsx';
+import Resume from './Resume.jsx';
+import Prep from './Prep.jsx';
 import './index.css';
 
 const link = ({ isActive }) => `rounded-lg px-3 py-1.5 text-sm font-medium ${isActive ? 'bg-blue-50 text-route' : 'text-slate-600 hover:text-ink'}`;
@@ -30,7 +32,9 @@ function App() {
             </Link>
             <NavLink to="/" end className={link}>Companies</NavLink>
             <NavLink to="/fundamentals" className={link}>CS Fundamentals</NavLink>
+            <NavLink to="/prep" className={link}>Interview Prep</NavLink>
             {user && <NavLink to="/dashboard" className={link}>Progress</NavLink>}
+            <NavLink to="/resume" className={link}>Resume Analyzer</NavLink>
             {user && <TestYourself />}
             {user?.role === 'admin' && <NavLink to="/admin" className={link}>Admin</NavLink>}
             {user ? <button onClick={() => save(null)} className="chip">Log out</button> : <Link to="/login" className="btn text-sm">Log in</Link>}
@@ -41,6 +45,8 @@ function App() {
             <Route path="/" element={<Companies />} />
             <Route path="/companies/:slug" element={<Company />} />
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/resume" element={<Resume />} />
+            <Route path="/prep" element={<Prep />} />
             <Route path="/fundamentals" element={<Fundamentals />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/login" element={<Auth onSession={save} />} />

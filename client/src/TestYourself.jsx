@@ -34,11 +34,19 @@ export default function TestYourself({ company }) {
 
   const submit = async () => {
     setDone(true);
-    // Only "solved" is saved, so a test never downgrades earlier progress.
+    const seconds = Math.min(MINUTES * 60, Math.round((Date.now() - (end - MINUTES * 60000)) / 1000));
     try {
+      // Only "solved" is saved per question, so a test never downgrades earlier progress.
       await Promise.all(test.dsa.filter((q) => solved[q._id])
         .map((q) => api(`/progress/${q._id}`, { status: 'solved' }, 'PUT')));
-    } catch { setError('Could not save your solved problems to Progress.'); }
+      await api('/tests', {
+        cs: test.cs.map((q) => ({ id: q._id, answer: picked[q._id] })),
+        dsa: test.dsa.map((q) => ({ id: q._id, solved: !!solved[q._id] })),
+        seconds,
+      });
+      // Tells the Progress page to reload if it is already open.
+      window.dispatchEvent(new Event('test-saved'));
+    } catch { setError('Could not save this test to Progress.'); }
   };
 
   // Counts down to a fixed end time, so it stays right while you are on LeetCode.
@@ -83,7 +91,7 @@ export default function TestYourself({ company }) {
                   <li><strong>Time:</strong> {MINUTES} minutes. It submits automatically when time runs out.</li>
                   <li><strong>DSA:</strong> open each problem on LeetCode, solve it there, then tick "I solved it".</li>
                   <li><strong>Marks:</strong> CS answers are checked for you, with no negative marking. DSA relies on your tick.</li>
-                  <li><strong>Progress:</strong> problems you tick are saved as solved.</li>
+                  <li><strong>Progress:</strong> your score is saved under Tests, and problems you tick are marked solved.</li>
                   <li>Closing or refreshing the page during the test loses your answers.</li>
                 </ul>
                 <button type="button" className="ty-primary" disabled={loading} onClick={start}>

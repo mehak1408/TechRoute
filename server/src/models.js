@@ -43,6 +43,13 @@ export const Progress = make('Progress', {
   bookmarked: { type: Boolean, default: false },
 }, { user: 1, question: 1 });
 
+export const TestAttempt = make('TestAttempt', {
+  user: ref('User'),
+  csScore: Number, csTotal: Number,
+  dsaSolved: Number, dsaTotal: Number,
+  seconds: Number,
+});
+
 export const NoteProgress = make('NoteProgress', {
   user: ref('User'), topic: { type: String, required: true },
   bookmarked: { type: Boolean, default: false }, completed: { type: Boolean, default: false },

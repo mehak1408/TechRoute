@@ -6,7 +6,7 @@ import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import rateLimit from 'express-rate-limit';
 import * as M from './models.js';
-import { buildTest } from './test.js';
+import { buildTest, saveTest, listTests } from './test.js';
 
 const { MONGO_URI, JWT_SECRET, CLIENT_URL, PORT = 5000 } = process.env;
 if (!MONGO_URI || !JWT_SECRET) throw new Error('Set MONGO_URI and JWT_SECRET in .env');
@@ -68,6 +68,8 @@ app.get('/api/companies/:slug/questions', async (req, res) => {
 });
 
 app.get('/api/test', auth, buildTest);
+app.post('/api/tests', auth, saveTest);
+app.get('/api/tests', auth, listTests);
 
 app.get('/api/fundamentals/:subject', async (req, res) =>
   res.json(await M.Question.find({ kind: 'cs', subject: String(req.params.subject) })));

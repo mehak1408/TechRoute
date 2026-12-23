@@ -6,7 +6,11 @@ export function useProgress() {
   const [items, set] = useState({});
   const add = (p) => set((old) => ({ ...old, [p.question?._id ?? p.question]: p }));
   useEffect(() => {
-    if (session()) api('/progress').then((all) => all.forEach(add), (e) => alert(e.message));
+    if (!session()) return;
+    const load = () => api('/progress').then((all) => all.forEach(add), (e) => alert(e.message));
+    load();
+    window.addEventListener('test-saved', load);
+    return () => window.removeEventListener('test-saved', load);
   }, []);
   const save = (id, change) => api(`/progress/${id}`, change, 'PUT').then(add, (e) => alert(e.message));
   return [items, save];
@@ -25,6 +29,68 @@ export function Track({ id, item, save }) {
   );
 }
 
+
+const percent = (t) => Math.round((t.csScore + t.dsaSolved) / (t.csTotal + t.dsaTotal) * 100);
+const duration = (s) => `${Math.floor(s / 60)}m ${s % 60}s`;
+const when = (d) => new Date(d).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+
+function TestHistory() {
+  const [tests, setTests] = useState(null);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const load = () => api('/tests').then((data) => { setTests(data); setError(''); }, (e) => setError(e.message));
+    load();
+    window.addEventListener('test-saved', load);
+    return () => window.removeEventListener('test-saved', load);
+  }, []);
+
+  const best = tests?.length ? Math.max(...tests.map(percent)) : null;
+
+  return (
+    <section className="card overflow-hidden border-2 border-route">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-blue-50 px-5 py-4">
+        <div>
+          <h2 className="font-bold text-slate-800">Tests</h2>
+          <p className="text-sm text-slate-500">{tests?.length ?? 0} taken</p>
+        </div>
+        {best !== null && (
+          <div className="text-right">
+            <p className="text-sm text-slate-500">Best score</p>
+            <p className="text-2xl font-bold text-route">{best}%</p>
+          </div>
+        )}
+      </div>
+
+      {error && <p role="alert" className="px-5 py-4">{error}</p>}
+      {!tests && !error && <p className="px-5 py-4 text-sm text-slate-500">Loading tests…</p>}
+      {tests?.length === 0 && (
+        <p className="px-5 py-7 text-center text-sm text-slate-500">
+          Click “Test yourself” in the top bar. Your results will appear here.
+        </p>
+      )}
+
+      <ul className="max-h-96 divide-y divide-slate-100 overflow-y-auto">
+        {tests?.map((t, i) => (
+          <li key={t._id} className={`flex flex-wrap items-center justify-between gap-3 px-5 py-4 ${i === 0 ? 'bg-amber-50' : ''}`}>
+            <div>
+              <p className="font-medium text-slate-800">
+                {when(t.createdAt)}
+                {i === 0 && <span className="ml-2 rounded-full bg-amber-200 px-2 py-0.5 text-xs font-semibold text-amber-900">Latest</span>}
+              </p>
+              <p className="text-sm text-slate-500">Time taken: {duration(t.seconds)}</p>
+            </div>
+            <div className="flex items-center gap-4 text-sm text-slate-700">
+              <span>CS {t.csScore}/{t.csTotal}</span>
+              <span>DSA {t.dsaSolved}/{t.dsaTotal}</span>
+              <span className="text-lg font-bold text-slate-900">{percent(t)}%</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export function Dashboard() {
   const [items, save] = useProgress();
@@ -80,6 +146,8 @@ export function Dashboard() {
           Track your preparation and keep moving towards your goals.
         </p>
       </div>
+
+      <TestHistory />
 
       {/* Statistics */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
