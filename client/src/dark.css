@@ -1,0 +1,40 @@
+/* Screen only, so PDF downloads stay light. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-paper: #0e1422; --color-ink: #e6eaf3;
+    --color-slate-50: #202a3f; --color-slate-100: #273249; --color-slate-200: #2c3750; --color-slate-300: #3d4a66;
+    --color-slate-500: #94a3b8; --color-slate-600: #a8b4c8; --color-slate-700: #cbd5e1;
+    --color-blue-50: #1b2b50; --color-blue-100: #223661; --color-emerald-50: #10332a; --color-emerald-100: #154034;
+    --color-amber-50: #3a2c10; --color-amber-100: #4a3812; --color-red-50: #3d1c22; --color-red-100: #4d222a;
+    --color-rose-100: #4a2030; --color-violet-100: #31275a;
+  }
+  :root[data-theme="dark"] :is(.bg-white, .field, main select),
+  :root[data-theme="dark"] :is(.card, .chip):not([aria-pressed="true"]) { background-color: #171f31; }
+  :root[data-theme="dark"] .bg-white\/90 { background-color: rgb(23 31 49 / .92); }
+  :root[data-theme="dark"] .text-slate-300 { color: #cbd5e1; }
+  :root[data-theme="dark"] :is(.text-route, .text-blue-700, .text-blue-800) { color: #8fb0ff; }
+  :root[data-theme="dark"] :is(.text-solved, .text-emerald-700, .text-emerald-800) { color: #5fd6a6; }
+  :root[data-theme="dark"] :is(.text-amber-800) { color: #f5c46b; }
+  :root[data-theme="dark"] :is(.text-red-700, .text-rose-800) { color: #ff9a9a; }
+  :root[data-theme="dark"] .text-violet-800 { color: #c4b5fd; }
+  :root[data-theme="dark"] .note pre { background: #0e1422; }
+  :root[data-theme="dark"] .note :is(th, td) { border-color: #3d4a66; }
+
+  /* Darker heading text (Progress page, Tests list). */
+  :root[data-theme="dark"] { --color-slate-800: #dbe2ee; --color-slate-900: #e6eaf3; }
+
+  /* The home banner stays navy with white text. */
+  :root[data-theme="dark"] .bg-ink { background-color: #172033; }
+
+  /* Test yourself popup */
+  :root[data-theme="dark"] .ty-card,
+  :root[data-theme="dark"] .ty-card :is(h2, h3, p) { color: #e6eaf3; }
+  :root[data-theme="dark"] .ty-card { background: #171f31; }
+  :root[data-theme="dark"] .ty-option { background: #202a3f; color: #e6eaf3; border-color: #3d4a66; }
+  :root[data-theme="dark"] .ty-option:hover { border-color: #8fb0ff; }
+  :root[data-theme="dark"] .ty-selected { background: #223661; border-color: #8fb0ff; }
+  :root[data-theme="dark"] .ty-link { color: #8fb0ff; }
+  :root[data-theme="dark"] .ty-right { background: #10332a; }
+  :root[data-theme="dark"] .ty-wrong { background: #3d1c22; }
+}

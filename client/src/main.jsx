@@ -11,7 +11,7 @@ import TestYourself from './TestYourself.jsx';
 import Resume from './Resume.jsx';
 import Prep from './Prep.jsx';
 import './index.css';
-
+import ThemeToggle from './ThemeToggle.jsx';
 const link = ({ isActive }) => `rounded-lg px-3 py-1.5 text-sm font-medium ${isActive ? 'bg-blue-50 text-route' : 'text-slate-600 hover:text-ink'}`;
 
 function App() {
@@ -37,6 +37,7 @@ function App() {
             <NavLink to="/resume" className={link}>Resume Analyzer</NavLink>
             {user && <TestYourself />}
             {user?.role === 'admin' && <NavLink to="/admin" className={link}>Admin</NavLink>}
+            <ThemeToggle />
             {user ? <button onClick={() => save(null)} className="chip">Log out</button> : <Link to="/login" className="btn text-sm">Log in</Link>}
           </nav>
         </header>
